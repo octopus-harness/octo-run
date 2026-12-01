@@ -1,0 +1,36 @@
+[package]
+name = "octo-run"
+version = "0.1.0"
+edition = "2021"
+authors = ["Leonid Medovyy <leonid@macron1.io>"]
+description = "A fast CLI command runner and keyboard-driven Ratatui TUI studio"
+readme = "README.md"
+repository = "https://github.com/octopus-harness/octo-run"
+license = "MIT"
+keywords = ["octopus", "cli", "tui", "ratatui", "runner"]
+categories = ["command-line-utilities"]
+
+[lib]
+name = "octo_run"
+path = "src/lib.rs"
+
+[[bin]]
+name = "run"
+path = "src/main.rs"
+
+[[bin]]
+name = "octo-run"
+path = "src/bin/octo-run.rs"
+
+[dependencies]
+ratatui = "0.28"
+crossterm = "0.28"
+anyhow = "1"
+unicode-width = "0.1"
+arboard = "3"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+serde_yaml = "0.9"
+
+[dev-dependencies]
+tempfile = "3"
