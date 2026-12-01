@@ -32,8 +32,8 @@ Download the pre-built macOS (`arm64`) release binary directly into `~/.local/bi
 
 ```bash
 mkdir -p ~/.local/bin && \
-curl -fsSL https://github.com/octopus-harness/octo-run/releases/download/v1.0.0/octo-run -o ~/.local/bin/octo-run && \
-chmod +x ~/.local/bin/octo-run
+curl -fsSL https://github.com/octopus-harness/octo-run/releases/download/v1.0.0/run -o ~/.local/bin/run && \
+chmod +x ~/.local/bin/run
 ```
 
 > [!NOTE]
@@ -42,7 +42,7 @@ chmod +x ~/.local/bin/octo-run
 If macOS Gatekeeper blocks execution of the unnotarized binary, clear the quarantine attribute:
 
 ```bash
-xattr -d com.apple.quarantine ~/.local/bin/octo-run
+xattr -d com.apple.quarantine ~/.local/bin/run
 ```
 
 ### Building from Source
