@@ -1,12 +1,44 @@
+<div align="center">
+
 # octo-run 🐙
 
-**A fast, zero-bloat CLI command runner and keyboard-driven Ratatui TUI studio modeled after [`octo-com`](https://github.com/octopus-harness/octo-com).**
+**Turn scattered shell aliases, brittle scripts, and overgrown Makefiles into version-controlled Markdown runbooks—with a zero-bloat Rust CLI and keyboard-driven Ratatui TUI studio.**
 
-Store reusable CLI commands as plain Markdown files in `./runs/*.md`, launch them with `octo-run <name> [args...]` or `run <name> [args...]`, and manage them in an interactive terminal studio via `run gui`.
+[![Rust](https://img.shields.io/badge/Rust-2021-orange?logo=rust)](https://www.rust-lang.org/)
+[![Ratatui](https://img.shields.io/badge/TUI-Ratatui_0.28-blue)](https://ratatui.rs/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+
+Modeled after [`octo-com`](https://github.com/octopus-harness/octo-com).
+
+<!-- TODO: Replace with a recording/screenshot of `run gui` -->
+> *Tip: Drop a `docs/demo.gif` screenshot of `run gui` here to showcase the TUI studio.*
+
+</div>
+
+---
+
+## Why `octo-run`?
+
+Every project accumulates tribal knowledge: one-off `docker` invocations, test flags, deploy scripts, and dev-server commands. `octo-run` keeps them in plain, human-readable `./runs/*.md` files right alongside your code:
+
+- **Markdown-Native Runbooks**: Commands live in `./runs/<name>.md` with optional documentation, categories, and working directories—easy to read, review in PRs, and share with your team.
+- **Zero-Bloat Rust Binary**: Instant startup with dual binaries (`run` and `octo-run`) compiled to native code.
+- **Interactive TUI Studio (`run gui`)**: Fuzzy-search commands, preview resolved templates, edit headers, copy commands to clipboard, and execute them without leaving your terminal.
+- **Smart Argument Forwarding**: Interpolate global variables (`{{var}}`), positional args (`{{1}}`, `{{args}}`), or let trailing CLI flags pass through automatically.
 
 ---
 
 ## Quick Start
+
+### 1. Build & Install
+
+```bash
+cargo build --release
+# Or symlink `run` and `octo-run` to /usr/local/bin:
+./scripts/install-dev.sh
+```
+
+### 2. Create, Run & Manage
 
 ```bash
 # Add a command
@@ -16,7 +48,7 @@ run add shader --cmd "ninjashader gui" --category graphics --desc "Launch NinjaS
 octo-run shader
 run shader --port 8080
 
-# Open the TUI studio
+# Open the interactive TUI studio
 run gui
 ```
 
@@ -38,9 +70,7 @@ Optional Markdown documentation or notes.
 - **`Command:`** (or **`Exec:`**): The shell command to execute. If omitted or `-`, `octo-run` falls back to the first fenced code block (` ```sh ... ``` `) in the Markdown body.
 - **`Cwd:`**: Optional working directory (`~` and `{{vars}}` supported). Defaults to the caller's current working directory.
 
----
-
-## Argument Forwarding & Variables
+### Argument Forwarding & Variables
 
 1. **Global variables (`~/.config/octo-run/vars.yml`)**: `{{var_name}}` placeholders are interpolated from `vars.yml`.
 2. **Positional & bulk placeholders**: `{{1}}`, `{{2}}`, ... and `{{args}}` are replaced with shell-escaped CLI arguments.
@@ -48,7 +78,29 @@ Optional Markdown documentation or notes.
 
 ---
 
-## CLI Reference
+## Architecture & Tech Stack
+
+- **Language**: Rust (Edition 2021)
+- **TUI & Terminal**: [`ratatui`](https://ratatui.rs/) (`0.28`) + [`crossterm`](https://github.com/crossterm-rs/crossterm) (`0.28`)
+- **Config & Variables**: `serde`, `serde_json`, `serde_yaml`
+- **Clipboard**: `arboard`
+- **Dual Binaries**: `run` (`src/main.rs`) and `octo-run` (`src/bin/octo-run.rs`) backed by `octo_run` (`src/lib.rs`)
+
+### Directory Resolution Priority
+
+```mermaid
+flowchart LR
+    A["-d / --dir / -dir &lt;path&gt;"] --> B["OCTO_RUN_DIR env var"]
+    B --> C["~/.config/octo-run/config.json (runs_dir)"]
+    C --> D["./runs (current working directory)"]
+```
+
+---
+
+## Reference
+
+<details>
+<summary><strong>CLI Reference</strong></summary>
 
 | Command | Action |
 | :--- | :--- |
@@ -63,15 +115,10 @@ Optional Markdown documentation or notes.
 | `run vars [show \| edit]` | View or edit `~/.config/octo-run/vars.yml` |
 | `run config [show \| get-dir \| set-dir <path>]` | View or set the global runs directory |
 
-### Directory Resolution Priority
-1. `-d` / `--dir` / `-dir <path>` (before command name)
-2. `OCTO_RUN_DIR` environment variable
-3. `~/.config/octo-run/config.json` (`runs_dir`)
-4. `./runs` in the current working directory
+</details>
 
----
-
-## TUI Shortcuts (`run gui`)
+<details>
+<summary><strong>TUI Keyboard Shortcuts (<code>run gui</code>)</strong></summary>
 
 | Key | Action |
 | :--- | :--- |
@@ -89,12 +136,10 @@ Optional Markdown documentation or notes.
 | `?` | Help modal |
 | `q` / `Esc` | Clear filter or quit |
 
+</details>
+
 ---
 
-## Building
+## License
 
-```bash
-cargo build --release
-# Or symlink `run` and `octo-run` to /usr/local/bin:
-./scripts/install-dev.sh
-```
+MIT
