@@ -50,7 +50,7 @@ fn render_header(f: &mut Frame, app: &App, area: Rect) {
 
     let mut spans = vec![
         Span::styled(
-            " 🐙 RUN ",
+            " \u{f070e} RUN ",
             Style::default()
                 .fg(theme::BG_DARK)
                 .bg(theme::PURPLE)
