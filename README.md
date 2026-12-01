@@ -24,9 +24,28 @@ Every project accumulates tribal knowledge: one-off `docker` invocations, test f
 
 ---
 
-## Quick Start
+## Installation on macOS
 
-### 1. Build & Install
+### Quick Install (One-Liner)
+
+Download the pre-built macOS (`arm64`) release binary directly into `~/.local/bin`:
+
+```bash
+mkdir -p ~/.local/bin && \
+curl -fsSL https://github.com/octopus-harness/octo-run/releases/download/v0.1.0/octo-run -o ~/.local/bin/octo-run && \
+chmod +x ~/.local/bin/octo-run
+```
+
+> [!NOTE]
+> Ensure `~/.local/bin` is in your `$PATH` (for example, add `export PATH="$HOME/.local/bin:$PATH"` to `~/.zshrc`).
+
+If macOS Gatekeeper blocks execution of the unnotarized binary, clear the quarantine attribute:
+
+```bash
+xattr -d com.apple.quarantine ~/.local/bin/octo-run
+```
+
+### Building from Source
 
 ```bash
 cargo build --release
@@ -34,7 +53,11 @@ cargo build --release
 ./scripts/install-dev.sh
 ```
 
-### 2. Create, Run & Manage
+---
+
+## Quick Start
+
+### Create, Run & Manage
 
 ```bash
 # Add a command
