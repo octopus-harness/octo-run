@@ -9,10 +9,6 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 Modeled after [`octo-com`](https://github.com/octopus-harness/octo-com).
-
-<!-- TODO: Replace with a recording/screenshot of `run gui` -->
-> *Tip: Drop a `docs/demo.gif` screenshot of `run gui` here to showcase the TUI studio.*
-
 </div>
 
 ---
